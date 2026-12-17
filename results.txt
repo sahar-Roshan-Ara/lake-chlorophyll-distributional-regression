@@ -1,0 +1,83 @@
+Number of lakes: 1152 
+       tp               tn               chl         
+ Min.   :   1.0   Min.   :    5.0   Min.   :  0.070  
+ 1st Qu.:   9.0   1st Qu.:  301.5   1st Qu.:  2.842  
+ Median :  24.0   Median :  565.0   Median :  7.495  
+ Mean   : 107.4   Mean   : 1165.0   Mean   : 28.179  
+ 3rd Qu.:  86.0   3rd Qu.: 1168.0   3rd Qu.: 25.120  
+ Max.   :4679.0   Max.   :26100.0   Max.   :936.000  
+
+Train: 806  Test: 346 
+
+=== Model 0 (mean only) ===
+
+Family: gaussian 
+Link function: identity 
+
+Formula:
+logchl ~ s(logtp) + s(logtn)
+
+Parametric coefficients:
+            Estimate Std. Error t value Pr(>|t|)    
+(Intercept)  2.15248    0.03184    67.6   <2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Approximate significance of smooth terms:
+           edf Ref.df     F p-value    
+s(logtp) 4.964  5.989 36.35  <2e-16 ***
+s(logtn) 2.883  3.778 36.23  <2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+R-sq.(adj) =  0.633   Deviance explained = 63.6%
+GCV = 0.82622  Scale est. = 0.81715   n = 806
+Constant spread (sd of log chl): 0.904 
+
+=== Model 1 (mean + spread) ===
+
+Family: gaulss 
+Link function: identity logb 
+
+Formula:
+logchl ~ s(logtp) + s(logtn)
+~s(logtp, k = 4) + s(logtn, k = 4)
+
+Parametric coefficients:
+              Estimate Std. Error z value Pr(>|z|)    
+(Intercept)    2.13950    0.03149  67.948  < 2e-16 ***
+(Intercept).1 -0.16017    0.02523  -6.348 2.19e-10 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Approximate significance of smooth terms:
+             edf Ref.df Chi.sq p-value    
+s(logtp)   5.378  6.356 251.34 < 2e-16 ***
+s(logtn)   1.026  1.050  77.17 < 2e-16 ***
+s.1(logtp) 1.038  1.073  10.06 0.00196 ** 
+s.1(logtn) 2.587  2.888  14.50 0.00513 ** 
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Deviance explained = 64.3%
+-REML = 1049.9  Scale est. = 1         n = 806
+Convergence status: full convergence | max |gradient|: 0.00132 
+
+Predicted spread (Model 1), test lakes:
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+ 0.6005  0.7722  0.8175  0.9060  0.9196  3.0287 
+
+=== Test-set scores (lower logscore / CRPS = better; coverage ideal 0.90) ===
+    model logscore      CRPS coverage90
+1 Model 0 1.395901 0.5221504  0.8872832
+2 Model 1 1.303896 0.5160565  0.8901734
+
+=== Exceedance probabilities (Brier score, lower = better) ===
+Threshold 10 ug/L | observed share: 0.436 | Brier model 0: 0.1318 | Brier model 1: 0.1277 
+Threshold 50 ug/L | observed share: 0.127 | Brier model 0: 0.074 | Brier model 1: 0.0759 
+
+=== Robustness: 50 random train/test splits ===
+Splits used: 50 
+Mean improvement of Model 1 over Model 0 (positive = Model 1 better)
+  log score: mean 0.0571  sd 0.0208  | Model 1 better in 50 of 50 splits
+  CRPS     : mean 0.0077  sd 0.0047  | Model 1 better in 46 of 50 splits
