@@ -1,0 +1,5 @@
+# Optional Python tools: verify_scores_FINAL.py and regenerate_report_FINAL.py.
+# Tested with Python 3.14.3. R analysis requires no Python dependencies.
+numpy==2.5.5
+scipy==1.18.1
+reportlab==5.2.0

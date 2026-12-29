@@ -1,0 +1,12 @@
+Python 3.14.3, NumPy 2.5.5, SciPy 1.18.1
+Verified source dimensions, index/revisit identifiers and exact cleaned values and row order.
+Verified 51 test sets and 154 model/split score rows (53,284 predictions) and 20 repeat summaries.
+Independent arithmetic used the raw-scale lognormal distribution and quadrature for CRPS.
+Maximum absolute differences against R, across all model/split rows:
+  log_score: 5.33e-15
+  crps: 1.25e-14
+  coverage90: 4.44e-16
+  brier10: 5.55e-16
+  brier50: 9.71e-17
+  skewness: 3.55e-15
+This checked calculation from exported forecasts. GAM fitting was rerun in R separately.

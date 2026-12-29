@@ -1,0 +1,150 @@
+NLA 2007 | Distributional regression for lake chlorophyll-a
+Prediction target: one first/index visit per lake. TP/TN/chlorophyll-a in ug/L.
+Primary split seed 1. Repeat seeds 101–150. Mersenne-Twister/Inversion/Rejection.
+
+Analytical lakes: 1152  Training: 806  Test: 346 
+       tp                    tn                   chl             
+ Min.   :   1.000000   Min.   :    5.00000   Min.   :  0.0700000  
+ 1st Qu.:   9.000000   1st Qu.:  301.50000   1st Qu.:  2.8425000  
+ Median :  24.000000   Median :  565.00000   Median :  7.4950000  
+ Mean   : 107.385417   Mean   : 1164.98351   Mean   : 28.1793403  
+ 3rd Qu.:  86.000000   3rd Qu.: 1168.00000   3rd Qu.: 25.1200000  
+ Max.   :4679.000000   Max.   :26100.00000   Max.   :936.0000000  
+
+Primary fit summaries (training data)
+
+Family: gaussian 
+Link function: identity 
+
+Formula:
+logchl ~ s(logtp) + s(logtn)
+
+Parametric coefficients:
+                Estimate   Std. Error  t value   Pr(>|t|)    
+(Intercept) 2.1524775860 0.0318407072 67.60144 < 2.22e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Approximate significance of smooth terms:
+                edf     Ref.df        F    p-value    
+s(logtp) 4.96433623 5.98928749 36.35289 < 2.22e-16 ***
+s(logtn) 2.88253591 3.77793353 36.22475 < 2.22e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+R-sq.(adj) =  0.633   Deviance explained = 63.6%
+GCV = 0.82622  Scale est. = 0.81715   n = 806
+
+Family: gaulss 
+Link function: identity logb 
+
+Formula:
+logchl ~ s(logtp) + s(logtn)
+~s(logtp, k = 4) + s(logtn, k = 4)
+<environment: 0x55a5f6302608>
+
+Parametric coefficients:
+                   Estimate    Std. Error  z value   Pr(>|z|)    
+(Intercept)    2.1395019661  0.0314875118 67.94764 < 2.22e-16 ***
+(Intercept).1 -0.1601734462  0.0252337718 -6.34758 2.1872e-10 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Approximate significance of smooth terms:
+                  edf     Ref.df    Chi.sq    p-value    
+s(logtp)   5.37762509 6.35630278 251.34411 < 2.22e-16 ***
+s(logtn)   1.02560751 1.04978645  77.16533 < 2.22e-16 ***
+s.1(logtp) 1.03786054 1.07336723  10.05691  0.0019577 ** 
+s.1(logtn) 2.58743462 2.88794926  14.50245  0.0051298 ** 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Deviance explained = 64.3%
+-REML = 1049.9  Scale est. = 1         n = 806
+
+Seed-1 convergence (gradient applies to outer optimizer where available)
+ seed             model converged           status  max_abs_gradient
+    1           Model 0      TRUE  magic converged                NA
+    1           Model 1      TRUE full convergence 1.31553909312e-03
+    1      Model 0 REML      TRUE full convergence 1.54319956948e-04
+    1 Model 1 default k     FALSE      step failed 1.13392069315e+09
+                                                       warnings error
+                                                                     
+                                                                     
+                                                                     
+ Fitting terminated with step failure - check results carefully      
+
+Seed-1 test scores, including sensitivity fits
+Log score and CRPS are on natural-log chlorophyll-a. Brier uses original-scale events.
+Skewness is the third standardized central moment of held-out standardized residuals.
+ seed             model n_test events10 events50 valid     log_score           crps     coverage90
+    1           Model 0    346      151       44  TRUE 1.39590101507 0.522150366610 0.887283236994
+    1           Model 1    346      151       44  TRUE 1.30389577737 0.516056524968 0.890173410405
+    1      Model 0 REML    346      151       44  TRUE 1.39750819160 0.522787991970 0.887283236994
+    1 Model 1 default k    346      151       44  TRUE 1.29780473089 0.512850248777 0.881502890173
+        brier10         brier50        skewness
+ 0.131788051629 0.0740316384706 -1.075454316942
+ 0.127734425941 0.0758760295671 -0.790460838707
+ 0.131592270436 0.0743006050867 -1.070157910241
+ 0.126074433406 0.0742194582359 -0.741903523360
+
+Seed-1 spread, smooth summaries and sample statistics
+         training_n              test_n             chl_min              chl_q1          chl_median 
+  8.06000000000e+02   3.46000000000e+02   7.00000000000e-02   2.84250000000e+00   7.49500000000e+00 
+             chl_q3             chl_max           tn_median           model0_sd model0_adj_r2_train 
+  2.51200000000e+01   9.36000000000e+02   5.65000000000e+02   9.03962108379e-01   6.32647886044e-01 
+      model1_sd_min        model1_sd_q1    model1_sd_median        model1_sd_q3       model1_sd_max 
+  6.00502904812e-01   7.72174007090e-01   8.17479693527e-01   9.19597160627e-01   3.02869605967e+00 
+         scale_tp_p          scale_tn_p 
+  1.95765567928e-03   5.12977951537e-03 
+
+Repeats: positive Model 0 minus Model 1 differences favor Model 1 for loss scores.
+Coverage has a 0.90 target. Split SDs describe overlapping resamples.
+     baseline    sample     metric eligible     mean_model0     mean_model1    mean_difference
+      Model 0    finite  log_score       50 1.3588272535727 1.3017083781584  5.71188754144e-02
+      Model 0    finite       crps       50 0.5115229611086 0.5038458197017  7.67714140684e-03
+      Model 0    finite coverage90       50 0.8927745664740 0.8978612716763 -5.08670520231e-03
+      Model 0    finite    brier10       50 0.1293658218129 0.1258477749747  3.51804683815e-03
+      Model 0    finite    brier50       50 0.0774904940642 0.0774544480358  3.60460284206e-05
+      Model 0 converged  log_score       50 1.3588272535727 1.3017083781584  5.71188754144e-02
+      Model 0 converged       crps       50 0.5115229611086 0.5038458197017  7.67714140684e-03
+      Model 0 converged coverage90       50 0.8927745664740 0.8978612716763 -5.08670520231e-03
+      Model 0 converged    brier10       50 0.1293658218129 0.1258477749747  3.51804683815e-03
+      Model 0 converged    brier50       50 0.0774904940642 0.0774544480358  3.60460284206e-05
+ Model 0 REML    finite  log_score       50 1.3565078297910 1.3017083781584  5.47994516326e-02
+ Model 0 REML    finite       crps       50 0.5106547002579 0.5038458197017  6.80888055618e-03
+ Model 0 REML    finite coverage90       50 0.8934104046243 0.8978612716763 -4.45086705202e-03
+ Model 0 REML    finite    brier10       50 0.1291617826651 0.1258477749747  3.31400769037e-03
+ Model 0 REML    finite    brier50       50 0.0771894026038 0.0774544480358 -2.65045431940e-04
+ Model 0 REML converged  log_score       50 1.3565078297910 1.3017083781584  5.47994516326e-02
+ Model 0 REML converged       crps       50 0.5106547002579 0.5038458197017  6.80888055618e-03
+ Model 0 REML converged coverage90       50 0.8934104046243 0.8978612716763 -4.45086705202e-03
+ Model 0 REML converged    brier10       50 0.1291617826651 0.1258477749747  3.31400769037e-03
+ Model 0 REML converged    brier50       50 0.0771894026038 0.0774544480358 -2.65045431940e-04
+    sd_difference model1_better
+ 0.02078839462530            50
+ 0.00466212466633            46
+ 0.01205954501307            NA
+ 0.00189768173012            48
+ 0.00186312002025            24
+ 0.02078839462530            50
+ 0.00466212466633            46
+ 0.01205954501307            NA
+ 0.00189768173012            48
+ 0.00186312002025            24
+ 0.01997464084653            50
+ 0.00442124039371            45
+ 0.01255337572876            NA
+ 0.00183798287678            48
+ 0.00194811343417            22
+ 0.01997464084653            50
+ 0.00442124039371            45
+ 0.01255337572876            NA
+ 0.00183798287678            48
+ 0.00194811343417            22
+
+Convergence failures and warnings across all fitted models
+ seed             model converged      status max_abs_gradient
+    1 Model 1 default k     FALSE step failed    1133920693.15
+                                                       warnings error
+ Fitting terminated with step failure - check results carefully      

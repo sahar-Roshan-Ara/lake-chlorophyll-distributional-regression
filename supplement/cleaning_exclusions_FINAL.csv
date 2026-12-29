@@ -1,0 +1,6 @@
+"SITE_ID","VISIT_NO","SITE_TYPE","SAMPLED_CHLA","PTL","NTL","CHLA","reason"
+"NLA06608-0462",1,"PROB_Lake","YES (Missing volume)",3,194,NA,"missing measurement"
+"NLA06608-0590",1,"PROB_Lake","YES (Missing volume)",46,884,NA,"missing measurement"
+"NLA06608-1224",1,"PROB_Lake","NO (Sampling failed)",23,616,NA,"missing measurement"
+"NLA06608-2807",1,"PROB_Lake","YES (Missing volume)",32,660,NA,"missing measurement"
+"NLA06608-4949",1,"PROB_Lake","YES (Missing volume)",82,623,NA,"missing measurement"
