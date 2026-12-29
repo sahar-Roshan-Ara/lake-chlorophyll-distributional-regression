@@ -6,7 +6,7 @@ This study compares two Gaussian generalized additive models for the predictive 
 
 ## Source and analytical sample
 
-The package contains the supplied EPA NLA 2007 Trophic Condition Estimate CSV in `../ORIGINAL_FILES/`. Its uploaded filename ends in ` (2).csv`. The file has 1,252 rows and 48 columns. The 95 second visits each match a first visit. Visit 1 is the chemistry and chlorophyll-a index visit. Five first visits lacked chlorophyll-a, leaving 1,152 lakes (1,028 probability and 124 reference lakes). All retained TP, TN and chlorophyll-a values are positive and measured in µg/L according to EPA's dictionary. No unit conversion, imputation or predictor standardization was used. The unweighted models use natural logarithms.
+The package contains the supplied EPA NLA 2007 Trophic Condition Estimate CSV at the repository root in `lakes_real_FINAL.csv`. The file has 1,252 rows and 48 columns. The 95 second visits each match a first visit. Visit 1 is the chemistry and chlorophyll-a index visit. Five first visits lacked chlorophyll-a, leaving 1,152 lakes (1,028 probability and 124 reference lakes). All retained TP, TN and chlorophyll-a values are positive and measured in µg/L according to EPA's dictionary. No unit conversion, imputation or predictor standardization was used. The unweighted models use natural logarithms.
 
 - [EPA NARS data index](https://www.epa.gov/national-aquatic-resource-surveys/data-national-aquatic-resource-surveys)
 - [Trophic Condition Estimate variable dictionary](https://www.epa.gov/sites/default/files/2014-10/nla2007_trophic_conditionestimate_info_20091123.txt)
